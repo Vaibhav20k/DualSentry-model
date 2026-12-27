@@ -93,10 +93,9 @@ An Isolation Forest is also trained as an unsupervised anomaly detection baselin
 
 ## Model Performance
 
-| Model | Accuracy | Precision | Recall | F1 Score | AUC-ROC |
+| Model | Precision | Recall | F1 Score | AUC-ROC | PR-AUC |
 |---|---|---|---|---|---|
-| XGBoost v2 | ~97% | ~91% | ~88% | ~89% | ~0.98 |
-| Isolation Forest | ~85% | ~72% | ~81% | ~76% | ~0.91 |
+| XGBoost v2 | 61.0% | 31.8% | 0.418 | 0.978 | 0.344 |
 
 ---
 

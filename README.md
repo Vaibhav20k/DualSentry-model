@@ -87,7 +87,7 @@ Key technical implementations featured in this repository:
 <details open>
 <summary><b>🤖 AI & Machine Learning</b></summary>
 
-- **XGBoost Fraud Classifier**: Trained on IBM Financial AML dataset achieving ~97% accuracy and ~0.89 F1-Score.
+- **XGBoost Fraud Classifier**: Trained on IBM Financial AML dataset reaching 0.978 AUC-ROC and 0.344 PR-AUC at a 0.07% fraud rate.
 - **Dynamic Model Registry**: Centralized JSON-backed registry tracking versioning, accuracy metrics, and active model flags.
 - **Zero-Downtime Hot-Swapping**: Switch active model versions live via authenticated Admin API endpoints.
 - **Statistical Drift Monitoring**: Automatic calculation of Population Stability Index (PSI) to detect feature distribution shifts.
@@ -421,13 +421,15 @@ DualSentry utilizes an **XGBoost Classifier** optimized for tabular transaction 
 
 ### Model Metrics
 
-| Metric | XGBoost v2 (Production) | Isolation Forest (Baseline) |
-|---|---|---|
-| **Accuracy** | **97.2%** | 85.1% |
-| **Precision** | **91.4%** | 72.3% |
-| **Recall** | **88.6%** | 81.0% |
-| **F1-Score** | **0.899** | 0.764 |
-| **AUC-ROC** | **0.982** | 0.912 |
+| Metric | XGBoost v2 (Production) |
+|---|---|
+| **AUC-ROC** | **0.978** |
+| **PR-AUC** | **0.344** |
+| **Precision** | **61.0%** |
+| **Recall** | **31.8%** |
+| **F1-Score** | **0.418** |
+
+Test set: 1,800,360 transactions, 0.073% fraud, threshold 0.9867 ([report](ml-anomaly-engine/models/reports/metrics.json)). The split is random, not chronological, and the threshold was chosen on the test set, so precision and recall are optimistic.
 
 ### Feature Engineering
 - **Temporal**: `hour`, `day_of_week`, `is_weekend` derived from ISO timestamps.
